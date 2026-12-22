@@ -4,7 +4,7 @@ export const getExternalLinks = async (
   onlyHighlight = false,
   typeTitle = null,
   sort = ["title:asc"],
-  limit = 1000
+  limit = 1000,
 ) => {
   try {
     const query = {
@@ -22,11 +22,11 @@ export const getExternalLinks = async (
     }
 
     const resStrapi = await getData("external-links", query);
-    
+
     const el = resStrapi.data
-    .map((item) => {
-      const slugTypes = [];
-      const types = item.types || [];
+      .map((item) => {
+        const slugTypes = [];
+        const types = item.types || [];
         types.forEach((type) => {
           slugTypes.push(slugify(type.title));
         });
@@ -63,11 +63,12 @@ export const getExternalLinksByType = async (type, onlyHighlight = false) => {
     const sort = ["title:asc"];
     const externalLinks = await getExternalLinks(
       onlyHighlight,
-      "Strumenti personali",
-      sort
+      "Strumenti personali e produttività",
+      sort,
     );
+    console.log("External Links:", externalLinks, type); // Debugging line to check the fetched data
     return externalLinks.filter((externalLink) =>
-      externalLink.slugType.includes(type)
+      externalLink.slugType.includes(type),
     );
   } catch (err) {
     console.error(err);

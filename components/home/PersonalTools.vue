@@ -23,14 +23,14 @@
         <a
           :href="tool.href"
           target="_blank"
-          class="flex flex-col justify-center"
+          class="flex flex-col h-full justify-center"
           @keypress.enter="goToTool(tool.href)"
         >
           <div class="w-full flex justify-center">
             <Icon :icon="tool.icon" height="36" />
           </div>
           <div
-            class="font-semibold tracking-tighter text-center"
+            class="font-semibold tracking-tighter text-center max-w-24"
             :class="{ 'text-lg': isLargeFont, 'text-xs': !isLargeFont }"
           >
             {{ tool.title }}

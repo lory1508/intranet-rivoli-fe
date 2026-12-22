@@ -115,8 +115,9 @@ onMounted(async () => {
 
     await getModulisticaCategory();
     personalTools.value = await getExternalLinksByType(
-      "strumenti-personali-e-produttivita"
+      "strumenti-personali-e-produttività"
     );
+    console.log("personalTools", personalTools.value);
 
     usefulLinks.value = (await getExternalLinks(true))
       .filter((link) => link.slugType !== "strumenti-personali-e-produttivita")
