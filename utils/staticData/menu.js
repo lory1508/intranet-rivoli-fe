@@ -58,7 +58,7 @@ export const menu = [
         path: "/avvocatura/varie",
       },
       {
-        title: "Formazione",
+        title: "Formazione avvocatura",
         path: "/avvocatura/formazione-avvocatura",
       },
     ],
@@ -99,6 +99,11 @@ export const menu = [
     title: "Sicurezza lavoratori",
     icon: "ix:helmet-safety",
     path: "/sicurezza-lavoratori",
+  },
+  {
+    title: "Formazione",
+    icon: "hugeicons:graduation-cap",
+    path: "/formazione",
   },
   {
     title: "Bacheca RSU",

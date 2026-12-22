@@ -199,16 +199,16 @@
               @click="showA11yModal = true"
             />
             <div v-if="showLabels" class="flex flex-col mt-4 text-xs h-fit">
-              <div class="flex flex-wrap">
-                {{ footer.title }}
-                {{ footer.address }}
+              <div class="hidden">
+                <div class="flex flex-wrap">
+                  {{ footer.title }}
+                  {{ footer.address }}
+                </div>
+                <div>{{ footer.phone.label }} {{ footer.phone.number }}</div>
+                <div>{{ footer.fax.label }} {{ footer.fax.number }}</div>
+                <div>{{ footer.cf.label }} {{ footer.cf.number }}</div>
               </div>
-              <div>{{ footer.phone.label }} {{ footer.phone.number }}</div>
-              <div>{{ footer.fax.label }} {{ footer.fax.number }}</div>
-              <div>{{ footer.cf.label }} {{ footer.cf.number }}</div>
-              <div
-                class="flex flex-col gap-1 mt-4 text-sm font-semibold text-white"
-              >
+              <div class="flex flex-col gap-1 text-xs font-semibold text-white">
                 Piattaforma realizzata da:<br />
                 <a
                   href="https://www.comune.rivoli.to.it/Amministrazione/Uffici/Servizio-Sistemi-informativi-e-archivistici"
