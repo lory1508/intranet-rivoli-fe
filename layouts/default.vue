@@ -30,9 +30,7 @@
           @update:collapsed="updateCollapsed"
         >
           <div class="flex flex-col justify-between h-full p-6">
-            <div
-              class="flex flex-col h-full overflow-y-scroll grow no-scrollbar"
-            >
+            <div class="flex flex-col h-full overflow-y-scroll grow no-scrollbar">
               <div
                 class="flex flex-row items-center gap-4 hover:cursor-pointer"
                 @click="goto('/')"
@@ -46,9 +44,7 @@
                   <div class="text-2xl font-bold">
                     {{ websiteIdentity.name }}
                   </div>
-                  <div class="pt-2 font-semibold">
-                    Rivoli, {{ formattedToday }}
-                  </div>
+                  <div class="pt-2 font-semibold">Rivoli, {{ formattedToday }}</div>
                 </div>
               </div>
               <NDivider />
@@ -60,13 +56,9 @@
                   class="items-center justify-center px-2 py-1 cursor-pointer"
                   :class="{
                     'text-primary bg-white rounded-md font-semibold':
-                      active === menuItem.path &&
-                      !menuItem?.submenu &&
-                      !isHighContrast,
+                      active === menuItem.path && !menuItem?.submenu && !isHighContrast,
                     'text-black bg-white rounded-md font-semibold':
-                      active === menuItem.path &&
-                      !menuItem?.submenu &&
-                      isHighContrast,
+                      active === menuItem.path && !menuItem?.submenu && isHighContrast,
                     'w-fit': collapsed,
                   }"
                 >
@@ -164,7 +156,7 @@
                 </div>
               </div>
             </div>
-            <div class="flex flex-col gap-2 mt-4">
+            <!-- <div class="flex flex-col gap-2 mt-4">
               <div
                 v-if="authStore.isAuthenticated"
                 class="flex flex-row items-center justify-center gap-2 mb-2 text-base font-semibold text-white"
@@ -189,7 +181,7 @@
                   authStore.logout()
                 : (showLoginModal = true)
               "
-            />
+            /> -->
             <Button
               color="white"
               icon="solar:accessibility-line-duotone"
@@ -258,9 +250,7 @@
         role="dialog"
         aria-modal="true"
       >
-        <div
-          class="flex flex-row justify-between w-full gap-12 text-lg text-black"
-        >
+        <div class="flex flex-row justify-between w-full gap-12 text-lg text-black">
           <div class="flex flex-col gap-1">
             <NButton
               strong
@@ -271,11 +261,7 @@
               @click="toggleLargeFont"
             >
               <div class="flex flex-row items-center gap-2">
-                <Icon
-                  icon="fluent:text-font-20-filled"
-                  height="28"
-                  class="text-black"
-                />
+                <Icon icon="fluent:text-font-20-filled" height="28" class="text-black" />
                 <div class="text-lg text-black">Dimensione testo</div>
               </div>
             </NButton>
@@ -291,11 +277,7 @@
               @click="toggleHighContrast"
             >
               <div class="flex flex-row items-center gap-2">
-                <Icon
-                  icon="fluent-mdl2:contrast"
-                  height="28"
-                  class="text-black"
-                />
+                <Icon icon="fluent-mdl2:contrast" height="28" class="text-black" />
                 <div class="text-lg text-black">Alto contrasto</div>
               </div>
             </NButton>
@@ -303,11 +285,7 @@
           </div>
         </div>
         <template #footer>
-          <Button
-            title="Chiudi"
-            color="darkGray"
-            @clicked="showA11yModal = false"
-          />
+          <Button title="Chiudi" color="darkGray" @clicked="showA11yModal = false" />
         </template>
       </NCard>
     </NModal>
@@ -321,9 +299,7 @@
         aria-modal="true"
       >
         <div class="flex flex-col gap-2">
-          <div
-            class="flex flex-col justify-between w-full gap-1 mb-4 text-lg text-black"
-          >
+          <div class="flex flex-col justify-between w-full gap-1 mb-4 text-lg text-black">
             <div class="w-fit">Nome utente</div>
             <n-input
               v-model:value="loginForm.username"
@@ -333,9 +309,7 @@
               @keypress.enter="login"
             />
           </div>
-          <div
-            class="flex flex-col justify-between w-full gap-1 text-lg text-black"
-          >
+          <div class="flex flex-col justify-between w-full gap-1 text-lg text-black">
             <div class="w-fit">Password</div>
             <n-input
               v-model:value="loginForm.password"
@@ -367,140 +341,138 @@
 </template>
 
 <script setup>
-  // components
+// components
 
-  import { menu, websiteIdentity } from "~/utils/staticData/menu.js";
-  import {
-    NCollapse,
-    NCollapseItem,
-    NTooltip,
-    NDivider,
-    NBackTop,
-    NButton,
-  } from "naive-ui";
-  import { Icon } from "@iconify/vue";
-  import { useAccessibilityStore } from "@/stores/accessibilityStore";
-  import { useHead } from "#imports";
-  import { delay } from "~/utils/index.js";
-  import { useAuthStore } from "~/stores/auth";
-  import Button from "~/components/common/Button.vue";
+import { menu, websiteIdentity } from "~/utils/staticData/menu.js";
+import {
+  NCollapse,
+  NCollapseItem,
+  NTooltip,
+  NDivider,
+  NBackTop,
+  NButton,
+} from "naive-ui";
+import { Icon } from "@iconify/vue";
+import { useAccessibilityStore } from "@/stores/accessibilityStore";
+import { useHead } from "#imports";
+import { delay } from "~/utils/index.js";
+import { useAuthStore } from "~/stores/auth";
+import Button from "~/components/common/Button.vue";
 
-  const router = useRouter();
-  const route = useRoute();
-  const authStore = useAuthStore();
+const router = useRouter();
+const route = useRoute();
+const authStore = useAuthStore();
 
-  // A11y
-  const accessibilityStore = useAccessibilityStore();
-  const isLargeFont = computed(() => accessibilityStore.isLargeFont);
-  const isHighContrast = computed(() => accessibilityStore.isHighContrast);
-  const largeFont = ref(isLargeFont.value);
-  const highContrast = ref(isHighContrast.value);
+// A11y
+const accessibilityStore = useAccessibilityStore();
+const isLargeFont = computed(() => accessibilityStore.isLargeFont);
+const isHighContrast = computed(() => accessibilityStore.isHighContrast);
+const largeFont = ref(isLargeFont.value);
+const highContrast = ref(isHighContrast.value);
 
-  const showA11yModal = ref(false);
-  const showLoginModal = ref(false);
+const showA11yModal = ref(false);
+const showLoginModal = ref(false);
 
-  const loginForm = ref({
-    username: "",
-    password: "",
-  });
+const loginForm = ref({
+  username: "",
+  password: "",
+});
 
-  const subMenusCollapsed = ref([]);
-  const collapsed = ref(false);
-  const showLabels = ref(true);
-  const footer = ref(websiteIdentity.footer);
-  const active = ref(route.path);
-  const formattedToday = ref(new Date().toLocaleDateString("it-IT"));
-  const pageTitle = computed(() =>
-    route.path
-      .split("/")
-      .at(-1)
-      .split("-")
-      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-      .join(" "),
-  );
+const subMenusCollapsed = ref([]);
+const collapsed = ref(false);
+const showLabels = ref(true);
+const footer = ref(websiteIdentity.footer);
+const active = ref(route.path);
+const formattedToday = ref(new Date().toLocaleDateString("it-IT"));
+const pageTitle = computed(() =>
+  route.path
+    .split("/")
+    .at(-1)
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ")
+);
 
-  watch(
-    () => route.path,
-    () => {
-      active.value = route.path;
-      const tmpPath = route.path.split("/").splice(1);
-      const menuItem = menu.find((item) => item.path === `/${tmpPath[0]}`);
-      if (menuItem?.submenu) {
-        subMenusCollapsed.value.push(menuItem.title);
-      }
-    },
-  );
+watch(
+  () => route.path,
+  () => {
+    active.value = route.path;
+    const tmpPath = route.path.split("/").splice(1);
+    const menuItem = menu.find((item) => item.path === `/${tmpPath[0]}`);
+    if (menuItem?.submenu) {
+      subMenusCollapsed.value.push(menuItem.title);
+    }
+  }
+);
 
-  watch(
-    () => largeFont.value,
-    () => {
-      accessibilityStore.toggleFontSize();
-    },
-  );
-
-  watch(
-    () => highContrast.value,
-    () => {
-      accessibilityStore.toggleContrast();
-    },
-  );
-
-  const toggleLargeFont = () => {
+watch(
+  () => largeFont.value,
+  () => {
     accessibilityStore.toggleFontSize();
-  };
-  const toggleHighContrast = async () => {
+  }
+);
+
+watch(
+  () => highContrast.value,
+  () => {
     accessibilityStore.toggleContrast();
-  };
+  }
+);
 
-  useHead({
-    title: pageTitle,
-  });
+const toggleLargeFont = () => {
+  accessibilityStore.toggleFontSize();
+};
+const toggleHighContrast = async () => {
+  accessibilityStore.toggleContrast();
+};
 
-  const closeModal = () => {
-    loginForm.value.username = "";
-    loginForm.value.password = "";
-    showLoginModal.value = false;
-  };
+useHead({
+  title: pageTitle,
+});
 
-  const login = async () => {
-    try {
-      await authStore.login(loginForm.value.username, loginForm.value.password);
-      if (authStore.isAuthenticated) closeModal();
-    } catch (error) {
-      console.error(error);
-    }
-  };
+const closeModal = () => {
+  loginForm.value.username = "";
+  loginForm.value.password = "";
+  showLoginModal.value = false;
+};
 
-  const collapseSidebar = async () => {
-    collapsed.value = !collapsed.value;
-    if (!collapsed.value) {
-      await delay(200);
-    }
-    showLabels.value = !showLabels.value;
-  };
+const login = async () => {
+  try {
+    await authStore.login(loginForm.value.username, loginForm.value.password);
+    if (authStore.isAuthenticated) closeModal();
+  } catch (error) {
+    console.error(error);
+  }
+};
 
-  const expandMenu = (title) => {
-    if (subMenusCollapsed.value.includes(title)) {
-      subMenusCollapsed.value = subMenusCollapsed.value.filter(
-        (item) => item !== title,
-      );
-    } else {
-      subMenusCollapsed.value.push(title);
-    }
-  };
+const collapseSidebar = async () => {
+  collapsed.value = !collapsed.value;
+  if (!collapsed.value) {
+    await delay(200);
+  }
+  showLabels.value = !showLabels.value;
+};
 
-  const goto = (path) => {
-    subMenusCollapsed.value = [];
-    router.push(path);
-  };
+const expandMenu = (title) => {
+  if (subMenusCollapsed.value.includes(title)) {
+    subMenusCollapsed.value = subMenusCollapsed.value.filter((item) => item !== title);
+  } else {
+    subMenusCollapsed.value.push(title);
+  }
+};
 
-  const updateCollapsed = (value) => {
-    collapsed.value = value;
-  };
+const goto = (path) => {
+  subMenusCollapsed.value = [];
+  router.push(path);
+};
 
-  // Toggle accessibility features
+const updateCollapsed = (value) => {
+  collapsed.value = value;
+};
 
-  onMounted(() => {
-    accessibilityStore.initializePreferences();
-  });
+// Toggle accessibility features
+
+onMounted(() => {
+  accessibilityStore.initializePreferences();
+});
 </script>
