@@ -3,8 +3,7 @@
     class="flex flex-col gap-2 p-4 rounded-lg h-fit"
     :class="{
       'border-2 border-zinc-800 bg-white ': isHighContrast,
-      ' bg-zinc-100 shadow-zinc-300 shadow-md text-neutralDark':
-        !isHighContrast,
+      ' bg-zinc-100 shadow-zinc-300 shadow-md text-neutralDark': !isHighContrast,
     }"
   >
     <CardTitle :icon="icon" :title="title" />
@@ -36,93 +35,99 @@
           filterable
           clearable
         />
-        <!-- <n-select
+        <n-select
           v-model:value="rubricaSearch.service"
           :options="optionsService"
           placeholder="Servizio"
           filterable
           clearable
-        /> -->
+        />
       </div>
     </div>
-    <Button
-      title="Cerca"
-      icon="solar:magnifer-line-duotone"
-      @clicked="runSearch"
-    />
+    <Button title="Cerca" icon="solar:magnifer-line-duotone" @clicked="runSearch" />
   </div>
 </template>
 
 <script setup>
-  /**
-   * TODO:
-   * 1. search by department and/or office and/or service not working
-   * 2. filter select by previous selection
-   *  */
-  import CardTitle from "~/components/common/CardTitle.vue";
-  import Button from "~/components/common/Button.vue";
-  import { useDepartmentStore } from "~/stores/departments";
-  import { useOfficeStore } from "~/stores/offices";
-  import { useAccessibilityStore } from "@/stores/accessibilityStore";
+/**
+ * TODO:
+ * 1. search by department and/or office and/or service not working
+ * 2. filter select by previous selection
+ *  */
+import CardTitle from "~/components/common/CardTitle.vue";
+import Button from "~/components/common/Button.vue";
+import { useDepartmentStore } from "~/stores/departments";
+import { useOfficeStore } from "~/stores/offices";
+import { useAccessibilityStore } from "@/stores/accessibilityStore";
 
-  const accessibilityStore = useAccessibilityStore();
-  const isHighContrast = computed(() => accessibilityStore.isHighContrast);
+const accessibilityStore = useAccessibilityStore();
+const isHighContrast = computed(() => accessibilityStore.isHighContrast);
 
-  const emits = defineEmits(["search"]);
-  const props = defineProps({
-    icon: {
-      type: String,
-      default: "",
-    },
-    title: {
-      type: String,
-      default: "",
-    },
-    compact: {
-      type: Boolean,
-      default: false,
-    },
-    currentSearch: {
-      type: Object,
-      default: () => ({}),
-    },
-  });
+const emits = defineEmits(["search"]);
+const props = defineProps({
+  icon: {
+    type: String,
+    default: "",
+  },
+  title: {
+    type: String,
+    default: "",
+  },
+  compact: {
+    type: Boolean,
+    default: false,
+  },
+  currentSearch: {
+    type: Object,
+    default: () => ({}),
+  },
+});
 
-  const departmentStore = useDepartmentStore();
-  const officeStore = useOfficeStore();
+const departmentStore = useDepartmentStore();
+const officeStore = useOfficeStore();
+const serviceStore = useServiceStore();
 
-  const departments = ref([]);
-  const offices = ref([]);
+const departments = ref([]);
+const offices = ref([]);
+const services = ref([]);
 
-  const rubricaSearch = ref({
-    query: null,
-    department: null,
-    office: null,
-  });
+const rubricaSearch = ref({
+  query: null,
+  department: null,
+  office: null,
+  service: null,
+});
 
-  const optionsDepartment = computed(() =>
-    departments.value?.map((department) => ({
-      label: department?.title,
-      value: department?.documentId,
-    })),
-  );
+const optionsDepartment = computed(() =>
+  departments.value?.map((department) => ({
+    label: department?.title,
+    value: department?.documentId,
+  }))
+);
 
-  const optionsOffice = computed(() =>
-    offices.value?.map((office) => ({
-      label: office?.title,
-      value: office?.documentId,
-    })),
-  );
+const optionsOffice = computed(() =>
+  offices.value?.map((office) => ({
+    label: office?.title,
+    value: office?.documentId,
+  }))
+);
 
-  const runSearch = () => {
-    emits("search", rubricaSearch.value);
-  };
+const optionsService = computed(() =>
+  services.value?.map((service) => ({
+    label: service?.title,
+    value: service?.documentId,
+  }))
+);
+const runSearch = () => {
+  emits("search", rubricaSearch.value);
+};
 
-  onMounted(async () => {
-    if (props.currentSearch) {
-      rubricaSearch.value = { ...props.currentSearch };
-    }
-    departments.value = await departmentStore.getDepartments();
-    offices.value = await officeStore.getOffices();
-  });
+onMounted(async () => {
+  if (props.currentSearch) {
+    rubricaSearch.value = { ...props.currentSearch };
+  }
+  departments.value = await departmentStore.getDepartments();
+  offices.value = await officeStore.getOffices();
+  services.value = await serviceStore.getServices();
+});
 </script>
