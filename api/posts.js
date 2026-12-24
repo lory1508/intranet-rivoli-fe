@@ -16,8 +16,13 @@ export const getPosts = async (queryObj, pagination) => {
       query["filters[highlight][$eq]"] = queryObj?.highlight;
     }
 
-    if (queryObj?.categories) {
-      query["filters[category][slug][$eq]"] = queryObj?.categories[0];
+    // if (queryObj?.categories) {
+    //   query["filters[categories][slug][$eq]"] = queryObj?.categories;
+    // }
+    if (queryObj?.categories && queryObj?.categories.length > 0) {
+      queryObj?.categories.forEach((category, index) => {
+        query[`filters[$or][${index}][categories][slug][$eq]`] = category;
+      });
     }
 
     if (queryObj?.excerpt) {
@@ -81,7 +86,7 @@ export const getAttachmentDetails = async (attachmentId, categories, tags) => {
     const attachment = {
       id: json?.id,
       categories: json?.categories?.map((category) =>
-        categories.find((c) => c?.id === category)
+        categories.find((c) => c?.id === category),
       ),
       tags: json?.tags?.map((tag) => tags.find((t) => t?.id === tag)),
       size: json?.media_details?.filesize,
@@ -115,7 +120,7 @@ export const getPostBySlug = async (slug, categories, tags) => {
       content: post?.content?.rendered,
       excerpt: post?.excerpt?.rendered,
       categories: post?.categories?.map((category) =>
-        categories.find((c) => c?.id === category)
+        categories.find((c) => c?.id === category),
       ),
       tags: post?.tags?.map((tag) => tags.find((t) => t?.id === tag)),
       start: post?.acf?.start,
@@ -149,7 +154,7 @@ export const getPostById = async (id) => {
         params: {
           populate: ["category.parent", "attachments", "tags"],
         },
-      }
+      },
     );
     return resStrapi.data;
   } catch (err) {
