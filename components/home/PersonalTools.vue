@@ -13,7 +13,7 @@
         v-for="tool in tools"
         v-else
         :key="tool.slug"
-        class="flex flex-col items-center justify-start gap-1 p-2 transition-all duration-300 border bg-opacity-85 h-fit rounded-2xl hover:ring-2 hover:shadow-md hover:cursor-pointer"
+        class="flex flex-col items-center justify-start gap-1 p-2 transition-all duration-300 border bg-opacity-85 rounded-2xl hover:ring-2 hover:shadow-md hover:cursor-pointer"
         :class="{
           'bg-black hover:ring-zinc-800 border-zinc-600 text-white': isHighContrast,
           ' bg-red-100  hover:ring-primary border-primary text-primary': !isHighContrast,
@@ -23,7 +23,7 @@
         <a
           :href="tool.href"
           target="_blank"
-          class="flex flex-col h-full justify-center"
+          class="flex flex-col h-full justify-start"
           @keypress.enter="goToTool(tool.href)"
         >
           <div class="w-full flex justify-center">
